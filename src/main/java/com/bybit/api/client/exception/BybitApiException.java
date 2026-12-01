@@ -15,6 +15,9 @@ public class BybitApiException extends RuntimeException {
      */
     private BybitApiError error;
 
+    /** HTTP status code, if available. */
+    private Integer httpStatusCode;
+
     /**
      * Instantiates a new Bybit api exception.
      *
@@ -57,6 +60,16 @@ public class BybitApiException extends RuntimeException {
      */
     public BybitApiException(String message, Throwable cause) {
         super(message, cause);
+    }
+
+    public BybitApiException(int httpStatusCode, String message, Throwable cause) {
+        super(message, cause);
+        this.httpStatusCode = httpStatusCode;
+    }
+
+    public BybitApiException(int httpStatusCode, BybitApiError error) {
+        this(error);
+        this.httpStatusCode = httpStatusCode;
     }
 
     @Override

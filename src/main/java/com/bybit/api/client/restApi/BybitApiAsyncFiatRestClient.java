@@ -2,6 +2,8 @@ package com.bybit.api.client.restApi;
 
 import com.bybit.api.client.domain.fiat.request.ApplyQuoteRequest;
 import com.bybit.api.client.domain.fiat.request.ConfirmQuoteV2Request;
+import com.bybit.api.client.domain.fiat.request.OpenApiGetCardLimitReq;
+import com.bybit.api.client.domain.fiat.request.OpenApiListCardReq;
 
 public interface BybitApiAsyncFiatRestClient {
     void applyQuote(ApplyQuoteRequest applyQuoteRequest, BybitApiCallback<Object> callback);
@@ -17,4 +19,8 @@ public interface BybitApiAsyncFiatRestClient {
     void queryTrade(String tradeNo, String merchantRequestId, BybitApiCallback<Object> callback);
 
     void queryTradeHistory(Long index, Integer limit, String startTime, String endTime, BybitApiCallback<Object> callback);
+
+    void getCardLimit(OpenApiGetCardLimitReq openApiGetCardLimitReq, BybitApiCallback<Object> callback);
+
+    void listCard(OpenApiListCardReq openApiListCardReq, BybitApiCallback<Object> callback);
 }

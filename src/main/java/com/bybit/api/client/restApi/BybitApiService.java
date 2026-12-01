@@ -156,6 +156,9 @@ import com.bybit.api.client.domain.stocks.request.PlaceStocksOrderRequest;
 import com.bybit.api.client.domain.strategy.request.CreateStrategyRequest;
 import com.bybit.api.client.domain.strategy.request.StopStrategyRequest;
 import com.bybit.api.client.domain.tax.request.TaxBatchCreateRequest;
+import com.bybit.api.client.domain.spot.marginTrade.SetTradeAutoRepayRequest;
+import com.bybit.api.client.domain.fiat.request.OpenApiGetCardLimitReq;
+import com.bybit.api.client.domain.fiat.request.OpenApiListCardReq;
 
 /**
  * Bybit's REST API URL mappings and endpoint security configuration.
@@ -9286,4 +9289,39 @@ public interface BybitApiService {
     @Headers(BybitApiConstants.ENDPOINT_SECURITY_TYPE_SIGNED_HEADER)
     @GET("/v5/fht/compliance/tax/private/batch_query")
     Call<Object> batchQueryTaxReports(@Query("batchId") String batchId);
+
+    /**
+     * Get Trade Auto Repay
+     */
+    @Headers(BybitApiConstants.ENDPOINT_SECURITY_TYPE_SIGNED_HEADER)
+    @GET("/v5/spot-margin-trade/get-trade-auto-repay")
+    Call<Object> getTradeAutoRepay();
+
+    /**
+     * Set Trade Auto Repay
+     */
+    @Headers(BybitApiConstants.ENDPOINT_SECURITY_TYPE_SIGNED_HEADER)
+    @POST("/v5/spot-margin-trade/set-trade-auto-repay")
+    Call<Object> setTradeAutoRepay(@Body SetTradeAutoRepayRequest setTradeAutoRepayRequest);
+
+    /**
+     * Query Institutional Connection Limits
+     */
+    @Headers(BybitApiConstants.ENDPOINT_SECURITY_TYPE_SIGNED_HEADER)
+    @GET("/v5/ins/connection-limit")
+    Call<Object> queryConnectionLimit();
+
+    /**
+     * Query card limits
+     */
+    @Headers(BybitApiConstants.ENDPOINT_SECURITY_TYPE_SIGNED_HEADER)
+    @POST("/v5/card/limit/get")
+    Call<Object> getCardLimit(@Body OpenApiGetCardLimitReq openApiGetCardLimitReq);
+
+    /**
+     * Query card list
+     */
+    @Headers(BybitApiConstants.ENDPOINT_SECURITY_TYPE_SIGNED_HEADER)
+    @POST("/v5/card/list")
+    Call<Object> listCard(@Body OpenApiListCardReq openApiListCardReq);
 }

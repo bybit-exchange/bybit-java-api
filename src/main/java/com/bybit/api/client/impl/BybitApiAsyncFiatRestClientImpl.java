@@ -7,6 +7,8 @@ import com.bybit.api.client.domain.fiat.request.ApplyQuoteRequest;
 import com.bybit.api.client.domain.fiat.request.ConfirmQuoteV2Request;
 
 import static com.bybit.api.client.service.BybitApiServiceGenerator.createService;
+import com.bybit.api.client.domain.fiat.request.OpenApiGetCardLimitReq;
+import com.bybit.api.client.domain.fiat.request.OpenApiListCardReq;
 
 public class BybitApiAsyncFiatRestClientImpl implements BybitApiAsyncFiatRestClient {
     private final BybitApiService bybitApiService;
@@ -48,5 +50,15 @@ public class BybitApiAsyncFiatRestClientImpl implements BybitApiAsyncFiatRestCli
     @Override
     public void queryTradeHistory(Long index, Integer limit, String startTime, String endTime, BybitApiCallback<Object> callback) {
         bybitApiService.queryTradeHistory(index, limit, startTime, endTime).enqueue(new BybitApiCallbackAdapter<>(callback));
+    }
+
+    @Override
+    public void getCardLimit(OpenApiGetCardLimitReq openApiGetCardLimitReq, BybitApiCallback<Object> callback) {
+        bybitApiService.getCardLimit(openApiGetCardLimitReq).enqueue(new BybitApiCallbackAdapter<>(callback));
+    }
+
+    @Override
+    public void listCard(OpenApiListCardReq openApiListCardReq, BybitApiCallback<Object> callback) {
+        bybitApiService.listCard(openApiListCardReq).enqueue(new BybitApiCallbackAdapter<>(callback));
     }
 }

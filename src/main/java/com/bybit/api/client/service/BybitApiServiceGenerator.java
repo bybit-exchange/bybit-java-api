@@ -99,7 +99,7 @@ public class BybitApiServiceGenerator {
                 return body;
             } else {
                 BybitApiError apiError = getBybitApiError(response);
-                throw new BybitApiException(apiError);
+                throw new BybitApiException(response.code(), apiError);
             }
         } catch (IOException e) {
             throw new BybitApiException(e);
@@ -110,11 +110,17 @@ public class BybitApiServiceGenerator {
      * Extracts and converts the response error body into an object.
      */
     public static BybitApiError getBybitApiError(Response<?> response) throws IOException, BybitApiException {
-        ResponseBody errorBody = response.errorBody();
-        if (errorBody != null && errorBodyConverter != null) {
-            return errorBodyConverter.convert(errorBody);
+        String message = "HTTP " + response.code() + ": no readable Bybit error response";
+        try (ResponseBody errorBody = response.errorBody()) {
+            if (errorBody != null && errorBody.contentLength() != 0 && errorBodyConverter != null) {
+                BybitApiError error = errorBodyConverter.convert(errorBody);
+                if (error != null) {
+                    return error;
+                }
+            }
+        } catch (IOException e) {
+            throw new BybitApiException(response.code(), message, e);
         }
-        // Handle the case where there is no error converter or error body.
-        throw new BybitApiException("Response error body was null or couldn't be converted.");
+        throw new BybitApiException(response.code(), message, null);
     }
 }

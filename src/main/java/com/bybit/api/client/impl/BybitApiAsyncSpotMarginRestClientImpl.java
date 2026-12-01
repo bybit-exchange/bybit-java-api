@@ -13,6 +13,7 @@ import static com.bybit.api.client.service.BybitApiServiceGenerator.createServic
 import com.bybit.api.client.domain.spot.marginTrade.FixedBorrowRequest;
 import com.bybit.api.client.domain.spot.marginTrade.RenewFixedBorrowRequest;
 import com.bybit.api.client.domain.spot.marginTrade.CancelFixedBorrowOrderRequest;
+import com.bybit.api.client.domain.spot.marginTrade.SetTradeAutoRepayRequest;
 
 /**
  * Implementation of Bybit's REST API using Retrofit with synchronous/blocking
@@ -262,5 +263,15 @@ public class BybitApiAsyncSpotMarginRestClientImpl implements BybitApiAsyncSpotM
     @Override
     public void cancelFixedBorrowOrder(CancelFixedBorrowOrderRequest cancelFixedBorrowOrderRequest, BybitApiCallback<Object> callback) {
         bybitApiService.cancelFixedBorrowOrder(cancelFixedBorrowOrderRequest).enqueue(new BybitApiCallbackAdapter<>(callback));
+    }
+
+    @Override
+    public void getTradeAutoRepay(BybitApiCallback<Object> callback) {
+        bybitApiService.getTradeAutoRepay().enqueue(new BybitApiCallbackAdapter<>(callback));
+    }
+
+    @Override
+    public void setTradeAutoRepay(SetTradeAutoRepayRequest setTradeAutoRepayRequest, BybitApiCallback<Object> callback) {
+        bybitApiService.setTradeAutoRepay(setTradeAutoRepayRequest).enqueue(new BybitApiCallbackAdapter<>(callback));
     }
 }

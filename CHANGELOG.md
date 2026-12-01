@@ -1,3 +1,23 @@
+## 1.6.4 — 2026-12-01
+
+### New Methods (3)
+- queryConnectionLimit
+- getCardLimit
+- listCard
+
+### New Request Beans (2)
+- OpenApiGetCardLimitReq
+- OpenApiListCardReq
+
+## 1.6.3 — 2026-12-01
+
+### New Methods (2)
+- getTradeAutoRepay
+- setTradeAutoRepay
+
+### New Request Beans (1)
+- SetTradeAutoRepayRequest
+
 ## 1.6.2 — 2026-11-09
 
 ### New Methods (116)
