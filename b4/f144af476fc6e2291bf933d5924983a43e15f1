@@ -1,0 +1,75 @@
+src/main/java/com/bybit/api/client/impl/BybitApiCallbackAdapter.java
+  s_0c6563e2af31e9::t_e4375b97a3df7f 36
+  s_0c6563e2af31e9::t_c9dd299a833363 32,35,37,39,41
+src/main/java/com/bybit/api/client/service/BybitApiServiceGenerator.java
+  s_0c6563e2af31e9::t_e4375b97a3df7f 102
+  s_0c6563e2af31e9::t_ed487ce9331e17 113-122,124
+src/main/java/com/bybit/api/client/restApi/BybitApiService.java
+  s_0c6563e2af31e9::t_4ea5472a511cfe 9296-9324
+  s_0c6563e2af31e9::t_115cef02529af2 159-161,9292-9295,9325-9326
+src/main/java/com/bybit/api/client/exception/BybitApiException.java
+  s_0c6563e2af31e9::t_ed487ce9331e17 18-20,65-67
+  s_0c6563e2af31e9::t_e4375b97a3df7f 68,70-74
+  s_0c6563e2af31e9::t_532937ac968713 69
+src/test/java/com/bybit/api/client/service/HttpErrorStatusTest.java
+  s_0c6563e2af31e9::t_c9dd299a833363 12,57-80
+  s_0c6563e2af31e9::t_e4375b97a3df7f 1-11,13-56,81-82
+CHANGELOG.md
+  s_412cdfceff154a::t_91aa2f6244834c 1-20
+pom.xml
+  s_412cdfceff154a::t_4526decc72da1b 9
+src/main/java/com/bybit/api/client/domain/fiat/request/OpenApiGetCardLimitReq.java
+  s_412cdfceff154a::t_71a3cb777f9a5e 1-12
+src/main/java/com/bybit/api/client/domain/fiat/request/OpenApiListCardReq.java
+  s_412cdfceff154a::t_2777665a6084b9 1-12
+src/main/java/com/bybit/api/client/domain/spot/marginTrade/SetTradeAutoRepayRequest.java
+  s_412cdfceff154a::t_6de98429276133 1-12
+src/main/java/com/bybit/api/client/impl/BybitApiAccountRestClientImpl.java
+  s_412cdfceff154a::t_76e952b7891202 226-230
+src/main/java/com/bybit/api/client/impl/BybitApiAsyncAccountRestClientImpl.java
+  s_412cdfceff154a::t_b36cd0c32ae05e 225-229
+src/main/java/com/bybit/api/client/impl/BybitApiAsyncFiatRestClientImpl.java
+  s_412cdfceff154a::t_2cddcc1a617919 10-11,54-63
+src/main/java/com/bybit/api/client/impl/BybitApiAsyncSpotMarginRestClientImpl.java
+  s_412cdfceff154a::t_98eea6a2ed8ca0 16,267-276
+src/main/java/com/bybit/api/client/impl/BybitApiFiatRestClientImpl.java
+  s_412cdfceff154a::t_baeebbc7e7ab51 10-11,54-63
+src/main/java/com/bybit/api/client/impl/BybitApiSpotMarginRestClientImpl.java
+  s_412cdfceff154a::t_c0c68025cf846b 16,267-276
+src/main/java/com/bybit/api/client/restApi/BybitApiAccountRestClient.java
+  s_412cdfceff154a::t_a76c38e76381ac 90-91
+src/main/java/com/bybit/api/client/restApi/BybitApiAsyncAccountRestClient.java
+  s_412cdfceff154a::t_86f7a0a6904043 90-91
+src/main/java/com/bybit/api/client/restApi/BybitApiAsyncFiatRestClient.java
+  s_412cdfceff154a::t_5000d0706b53d2 5-6,22-25
+src/main/java/com/bybit/api/client/restApi/BybitApiAsyncSpotMarginRestClient.java
+  s_412cdfceff154a::t_d7fa63c799abd9 9,126-129
+src/main/java/com/bybit/api/client/restApi/BybitApiFiatRestClient.java
+  s_412cdfceff154a::t_cb0541b34db472 5-6,23-26
+src/main/java/com/bybit/api/client/restApi/BybitApiSpotMarginRestClient.java
+  s_412cdfceff154a::t_fc65362ea6669d 9,104-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2-bit.2+419f699",
+  "base_commit_sha": "b4f144af476fc6e2291bf933d5924983a43e15f1",
+  "prompts": {},
+  "sessions": {
+    "s_0c6563e2af31e9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2304e-a7d1-7b50-b714-7a7b1d90bb56",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "doris-xiao-bybit <doris.xiao@bybit.com>"
+    },
+    "s_412cdfceff154a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a22f71-6c06-7e21-aea7-e4b15fe97d7f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "doris-xiao-bybit <doris.xiao@bybit.com>"
+    }
+  }
+}
