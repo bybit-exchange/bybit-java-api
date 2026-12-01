@@ -7,6 +7,8 @@ import com.bybit.api.client.domain.fiat.request.ConfirmQuoteV2Request;
 
 import static com.bybit.api.client.service.BybitApiServiceGenerator.createService;
 import static com.bybit.api.client.service.BybitApiServiceGenerator.executeSync;
+import com.bybit.api.client.domain.fiat.request.OpenApiGetCardLimitReq;
+import com.bybit.api.client.domain.fiat.request.OpenApiListCardReq;
 
 public class BybitApiFiatRestClientImpl implements BybitApiFiatRestClient {
     private final BybitApiService bybitApiService;
@@ -48,5 +50,15 @@ public class BybitApiFiatRestClientImpl implements BybitApiFiatRestClient {
     @Override
     public Object queryTradeHistory(Long index, Integer limit, String startTime, String endTime) {
         return executeSync(bybitApiService.queryTradeHistory(index, limit, startTime, endTime));
+    }
+
+    @Override
+    public Object getCardLimit(OpenApiGetCardLimitReq openApiGetCardLimitReq) {
+        return executeSync(bybitApiService.getCardLimit(openApiGetCardLimitReq));
+    }
+
+    @Override
+    public Object listCard(OpenApiListCardReq openApiListCardReq) {
+        return executeSync(bybitApiService.listCard(openApiListCardReq));
     }
 }

@@ -87,4 +87,6 @@ public interface BybitApiAccountRestClient {
     default Object getTradeInfoForAnalysis(String symbol, Long startTime, Long endTime) {
         throw new UnsupportedOperationException("getTradeInfoForAnalysis is not implemented by this client");
     }
+
+    Object queryConnectionLimit();
 }

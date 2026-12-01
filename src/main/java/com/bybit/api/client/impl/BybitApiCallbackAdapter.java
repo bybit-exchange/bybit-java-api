@@ -29,12 +29,16 @@ public class BybitApiCallbackAdapter<T> implements Callback<T> {
                 // It is important to NOT treat this as a failure; the execution status is UNKNOWN and could have been a success.
                 return;
             }
+            BybitApiException failure;
             try {
                 BybitApiError apiError = getBybitApiError(response);
-                onFailure(call, new BybitApiException(apiError));
+                failure = new BybitApiException(response.code(), apiError);
+            } catch (BybitApiException e) {
+                failure = e;
             } catch (IOException e) {
-                onFailure(call, new BybitApiException(e));
+                failure = new BybitApiException(e);
             }
+            onFailure(call, failure);
         }
     }
 

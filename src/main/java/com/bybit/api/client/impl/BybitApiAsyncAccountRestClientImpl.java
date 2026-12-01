@@ -222,4 +222,9 @@ public class BybitApiAsyncAccountRestClientImpl implements BybitApiAsyncAccountR
     public void getTradeInfoForAnalysis(String symbol, Long startTime, Long endTime, BybitApiCallback<Object> callback) {
         bybitApiService.getTradeInfoForAnalysis(symbol, startTime, endTime).enqueue(new BybitApiCallbackAdapter<>(callback));
     }
+
+    @Override
+    public void queryConnectionLimit(BybitApiCallback<Object> callback) {
+        bybitApiService.queryConnectionLimit().enqueue(new BybitApiCallbackAdapter<>(callback));
+    }
 }

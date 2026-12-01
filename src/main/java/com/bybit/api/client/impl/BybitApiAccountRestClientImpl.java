@@ -223,4 +223,9 @@ public class BybitApiAccountRestClientImpl implements BybitApiAccountRestClient 
     public Object getTradeInfoForAnalysis(String symbol, Long startTime, Long endTime) {
         return executeSync(bybitApiService.getTradeInfoForAnalysis(symbol, startTime, endTime));
     }
+
+    @Override
+    public Object queryConnectionLimit() {
+        return executeSync(bybitApiService.queryConnectionLimit());
+    }
 }

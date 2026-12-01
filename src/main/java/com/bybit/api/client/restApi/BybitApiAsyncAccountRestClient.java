@@ -87,4 +87,6 @@ public interface BybitApiAsyncAccountRestClient {
     default void getTradeInfoForAnalysis(String symbol, Long startTime, Long endTime, BybitApiCallback<Object> callback) {
         throw new UnsupportedOperationException("getTradeInfoForAnalysis is not implemented by this client");
     }
+
+    void queryConnectionLimit(BybitApiCallback<Object> callback);
 }

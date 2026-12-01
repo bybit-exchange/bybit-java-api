@@ -6,6 +6,7 @@ import java.util.Map;
 import com.bybit.api.client.domain.spot.marginTrade.FixedBorrowRequest;
 import com.bybit.api.client.domain.spot.marginTrade.RenewFixedBorrowRequest;
 import com.bybit.api.client.domain.spot.marginTrade.CancelFixedBorrowOrderRequest;
+import com.bybit.api.client.domain.spot.marginTrade.SetTradeAutoRepayRequest;
 
 public interface BybitApiSpotMarginRestClient {
     // Spot Endpoints
@@ -100,4 +101,8 @@ public interface BybitApiSpotMarginRestClient {
     default Object cancelFixedBorrowOrder(CancelFixedBorrowOrderRequest cancelFixedBorrowOrderRequest) {
         throw new UnsupportedOperationException("cancelFixedBorrowOrder is not implemented by this client");
     }
+
+    Object getTradeAutoRepay();
+
+    Object setTradeAutoRepay(SetTradeAutoRepayRequest setTradeAutoRepayRequest);
 }
